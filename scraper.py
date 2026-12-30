@@ -94,6 +94,8 @@ KATEGORIEN = [
 ]
 
 # Begriffe die im Titel vorkommen → Job wird aus alle-jobs.json herausgefiltert
+ERRORS = []  # Fehlerantworten der Job-API (für den Abschlussbericht)
+
 FILTER_BEGRIFFE = [
     'pflege', 'pflegefach', 'arzt', 'ärztin', 'apothek',
     'sap', 'software', 'entwickler', 'informatik', 'devops',
@@ -135,7 +137,8 @@ def fetch_jobs_for_keyword(keyword, location, seen_urls):
             data = r.json()
 
             if data.get('type') != 'JOBS':
-                print(f"  [{keyword}] Seite {page}: type={data.get('type')}")
+                print(f"  [{keyword}] Seite {page}: type={data.get('type')} – Antwort: {json.dumps(data, ensure_ascii=False)[:500]}")
+                ERRORS.append(data)
                 break
 
             jobs = data.get('jobs', [])
@@ -199,6 +202,18 @@ def main():
             print(f"  Filter: {before} → {len(jobs)} Jobs ({before - len(jobs)} herausgefiltert)")
 
         print(f"\nGesamt: {len(jobs)} Jobs")
+        if not jobs:
+            # Liefert die API nichts (z. B. Fehler), die alten Daten behalten,
+            # statt die Seite mit "0 Stellen" zu überschreiben.
+            print(f"Keine Jobs erhalten – {kat['output']} bleibt unverändert.")
+            try:
+                with open(kat['output'], encoding='utf-8') as f:
+                    old = json.load(f).get('jobs', [])
+            except Exception:
+                old = []
+            if kat['name'] != 'alle':
+                all_combined.extend(old)
+            continue
         output = {
             'updated': now_str,
             'total':   len(jobs),
@@ -210,6 +225,12 @@ def main():
 
         if kat['name'] != 'alle':
             all_combined.extend(jobs)
+
+    if ERRORS:
+        print(f"\n⚠️  {len(ERRORS)} Fehlerantworten der Job-API, z. B.: {json.dumps(ERRORS[0], ensure_ascii=False)[:500]}")
+    if not all_combined:
+        print("Keine Jobs insgesamt – data/jobs.json bleibt unverändert.")
+        return
 
     combined_path = 'data/jobs.json'
     combined = {
