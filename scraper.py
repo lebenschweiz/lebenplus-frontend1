@@ -1,6 +1,8 @@
 import requests
 import json
 import os
+import re
+import html as htmllib
 from datetime import datetime
 
 BACKEND_URL = 'https://lebenplus-backend.onrender.com/api/jobs'
@@ -113,6 +115,22 @@ def filter_jobs(jobs):
     return [j for j in jobs if not is_excluded(j)]
 
 
+TEXT_MAX = 900  # Zeichen Beschreibung pro Stelle (hält die JSON-Dateien klein)
+
+
+def clean_text(raw):
+    """Beschreibung als reiner Text: ohne HTML, Leerraum zusammengefasst, gekürzt."""
+    t = re.sub(r'<\s*(br|/p|/li|/div)[^>]*>', '\n', raw or '', flags=re.I)
+    t = re.sub(r'<[^>]+>', ' ', t)
+    t = htmllib.unescape(t)
+    t = re.sub(r'[ \t\xa0]+', ' ', t)
+    t = re.sub(r'\s*\n\s*', '\n', t).strip()
+    t = re.sub(r'\n{2,}', '\n', t)
+    if len(t) > TEXT_MAX:
+        t = t[:TEXT_MAX].rsplit(' ', 1)[0].rstrip(' ,;:-') + ' …'
+    return t
+
+
 def set_standard_description(job):
     """Setzt eine personalisierte Standardbeschreibung für jeden Job."""
     title    = job.get('title', 'diese Stelle')
@@ -155,14 +173,19 @@ def fetch_jobs_for_keyword(keyword, location, seen_urls):
                 seen_urls.add(key)
 
                 entry = {
-                    'id':        job.get('id', ''),
                     'title':     job.get('title', ''),
                     'company':   job.get('company', ''),
                     'locations': job.get('locations', ''),
                     'date':      job.get('date', ''),
                     'salary':    job.get('salary', ''),
                     'url':       url,
+                    'text':      clean_text(job.get('description', '')),
                 }
+                # Lohn als Zahlen (für "CHF 90'000 – 110'000 pro Jahr")
+                for k_src, k_dst in (('salary_min', 'smin'), ('salary_max', 'smax'),
+                                     ('salary_type', 'stype'), ('salary_currency_code', 'scur')):
+                    if job.get(k_src):
+                        entry[k_dst] = job[k_src]
                 collected.append(entry)
 
             print(f"  [{keyword}] Seite {page}: {len(jobs)} Jobs (gesammelt: {len(collected)})")
@@ -234,6 +257,7 @@ def main():
         print("Keine Jobs insgesamt – data/jobs.json bleibt unverändert.")
         return
 
+    all_combined = [{k: v for k, v in j.items() if k != 'text'} for j in all_combined]
     combined_path = 'data/jobs.json'
     combined = {
         'updated': now_str,

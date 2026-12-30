@@ -79,7 +79,7 @@ def page(p):
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 </head>
 <body data-feed="{feed}" data-mode="{mode}" data-cat="{escape(menu)}">
 
@@ -159,7 +159,7 @@ def page(p):
   </div>
 </footer>
 {"" if is_home else DIALOG}
-<script src="/assets/jobs.js?v=2" defer></script>
+<script src="/assets/jobs.js?v=3" defer></script>
 </body>
 </html>
 """
@@ -175,6 +175,7 @@ DIALOG = f"""
     </div>
     <div class="sheet-body" id="dBody">
       <div class="pills" id="dPills"></div>
+      <section class="about" id="dText" hidden><h3>Über die Stelle</h3><div></div><p class="small">Auszug aus dem Inserat. Alle Details schicken wir dir nach deiner Anfrage.</p></section>
       <p class="note"><b>Interessiert?</b> Schick uns eine kurze Anfrage. Das Lebenplus-Team meldet sich mit allen Details zur Stelle und hilft dir bei der Bewerbung.</p>
       <form class="form" id="applyForm">
         <div class="row">

@@ -41,6 +41,37 @@
     return t ? new Date(t).toLocaleDateString("de-CH", { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
   }
   function safeUrl(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
+  // Merkmale aus Titel und Text ableiten (Careerjet liefert keine eigenen Felder dafür)
+  var LANGS = [["deutsch", "Deutsch"], ["englisch", "Englisch"], ["english", "Englisch"], ["französisch", "Französisch"], ["franzosisch", "Französisch"], ["français", "Französisch"], ["italienisch", "Italienisch"]];
+  function tags(j) {
+    var t = String(j.title || "") + "\n" + String(j.text || "");
+    var low = t.toLowerCase(), out = [];
+    var m = t.match(/(\d{2,3})\s*(?:%\s*)?(?:-|–|bis)\s*(\d{2,3})\s*%/) || t.match(/\b(\d{2,3})\s*%/);
+    if (m) {
+      var a = +m[1], b = m[2] ? +m[2] : 0;
+      if (a >= 10 && a <= 100 && (!b || (b >= a && b <= 100))) out.push("Pensum " + a + (b && b !== a ? "–" + b : "") + " %");
+    }
+    if (/\b(praktikum|praktikant|internship)/i.test(low)) out.push("Praktikum");
+    else if (/\b(lehrstelle|lernende[rn]?|ausbildungsplatz)\b/i.test(low)) out.push("Lehrstelle");
+    else if (/(temporär|temporaer|befristet|temporary|freelance)/i.test(low)) out.push("Temporär / befristet");
+    else if (/(festanstellung|unbefristet|permanent)/i.test(low)) out.push("Festanstellung");
+    if (/(home.?office|remote|hybrid)/i.test(low)) out.push("Homeoffice möglich");
+    var e = t.match(/(\d{1,2})\s*\+?\s*(?:-\s*\d+\s*)?jahre?n?\s*(?:\w+\s+){0,3}(?:berufs)?erfahrung/i) || t.match(/(\d{1,2})\+?\s*years?\s+(?:of\s+)?experience/i);
+    if (e && +e[1] > 0 && +e[1] < 30) out.push("ab " + e[1] + " J. Erfahrung");
+    var langs = [];
+    LANGS.forEach(function (l) { if (low.indexOf(l[0]) !== -1 && langs.indexOf(l[1]) === -1) langs.push(l[1]); });
+    if (langs.length) out.push(langs.join(", "));
+    return out;
+  }
+  function salary(j) {
+    var per = { Y: "pro Jahr", M: "pro Monat", W: "pro Woche", D: "pro Tag", H: "pro Stunde" }[j.stype] || "";
+    var cur = j.scur || "CHF";
+    var f = function (n) { return Math.round(+n).toLocaleString("de-CH"); };
+    if (j.smin && j.smax && +j.smax > +j.smin) return cur + " " + f(j.smin) + " – " + f(j.smax) + (per ? " " + per : "");
+    if (j.smin || j.smax) return cur + " " + f(j.smin || j.smax) + (per ? " " + per : "");
+    return j.salary || "";
+  }
+
   function initial(s) { var m = String(s || "").match(/[A-Za-zÀ-ÿ0-9]/); return m ? m[0].toUpperCase() : "•"; }
 
   // ---------- Laden ----------
@@ -58,7 +89,9 @@
           return true;
         }).map(function (j) {
           j._t = time(j.date);
-          j._s = norm([j.title, j.company, j.locations].join(" "));
+          j._s = norm([j.title, j.company, j.locations, j.text].join(" "));
+          j._tags = tags(j);
+          j._sal = salary(j);
           j._l = norm(j.locations);
           return j;
         });
@@ -155,11 +188,13 @@
     var facts =
       "<span>" + ICON.pin + esc(j.locations || "Schweiz") + "</span>" +
       (j._t ? "<span>" + ICON.cal + fmtDate(j._t) + "</span>" : "") +
-      (j.salary ? "<span>" + ICON.money + esc(j.salary) + "</span>" : "") +
+      (j._sal ? "<span>" + ICON.money + esc(j._sal) + "</span>" : "") +
       (isNew ? '<span class="new">Neu</span>' : "");
+    var tagHtml = j._tags.length ? '<div class="tags">' + j._tags.slice(0, 3).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</div>" : "";
+    var excerpt = j.text ? '<p class="excerpt">' + esc(j.text.replace(/\n/g, " ")) + "</p>" : "";
     var inner =
       '<div class="logo" aria-hidden="true">' + esc(initial(j.company)) + "</div>" +
-      "<div><h3>" + esc(j.title) + '</h3><div class="co">' + esc(j.company || "Unternehmen") + '</div><div class="facts">' + facts + "</div></div>" +
+      "<div><h3>" + esc(j.title) + '</h3><div class="co">' + esc(j.company || "Unternehmen") + "</div>" + excerpt + tagHtml + '<div class="facts">' + facts + "</div></div>" +
       '<span class="go">' + (mode === "link" ? "Inserat " + ICON.ext : "Details " + ICON.arrow) + "</span>";
     var url = safeUrl(j.url);
     if (mode === "link" && url) {
@@ -186,7 +221,13 @@
     $("dPills").innerHTML =
       '<span class="pill">' + ICON.pin + esc(j.locations || "Schweiz") + "</span>" +
       (j._t ? '<span class="pill">' + ICON.cal + "ausgeschrieben am " + fmtDate(j._t) + "</span>" : "") +
-      (j.salary ? '<span class="pill">' + ICON.money + esc(j.salary) + "</span>" : "");
+      (j._sal ? '<span class="pill">' + ICON.money + esc(j._sal) + "</span>" : "") +
+      j._tags.map(function (t) { return '<span class="pill">' + esc(t) + "</span>"; }).join("");
+    var d = $("dText");
+    if (j.text) {
+      d.hidden = false;
+      d.querySelector("div").textContent = j.text;
+    } else d.hidden = true;
     form.reset();
     form.hidden = false;
     $("done").hidden = true;
