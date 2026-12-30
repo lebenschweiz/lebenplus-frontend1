@@ -1,313 +1,146 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IT Jobs Schweiz – lebenplus-jobs.ch</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>emailjs.init('6Ra4TSz45CcgUI88j');</script>
-<style>
-  :root { --bg:#0f0f0f; --card:#181818; --border:#2a2a2a; --accent:#e85d2f; --accent2:#ff8c5a; --text:#f0f0f0; --muted:#888; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; min-height:100vh; }
-  nav { display:flex; align-items:center; justify-content:space-between; padding:1.2rem 2rem; border-bottom:1px solid var(--border); position:sticky; top:0; background:rgba(15,15,15,0.95); backdrop-filter:blur(10px); z-index:100; gap:1rem; }
-  .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.2rem; color:var(--text); text-decoration:none; white-space:nowrap; flex-shrink:0; }
-  .logo span { color:var(--accent); }
-  .nav-links { display:flex; gap:0.4rem; overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
-  .nav-links::-webkit-scrollbar { display:none; }
-  .nav-links a { color:var(--muted); text-decoration:none; font-size:0.9rem; padding:0.4rem 0.75rem; border-radius:6px; transition:color 0.2s; white-space:nowrap; flex-shrink:0; }
-  .nav-links a:hover,.nav-links a.active { color:var(--text); }
-  .hero { padding:5rem 2rem 3rem; max-width:960px; margin:0 auto; }
-  .hero-tag { display:inline-block; background:var(--accent); color:white; font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:0.3rem 0.8rem; border-radius:2px; margin-bottom:1.5rem; }
-  .hero h1 { font-family:'Syne',sans-serif; font-size:clamp(2.5rem,6vw,4.5rem); font-weight:800; line-height:1.05; margin-bottom:1.2rem; }
-  .hero h1 em { color:var(--accent); font-style:normal; }
-  .hero p { color:var(--muted); font-size:1.1rem; line-height:1.6; max-width:550px; }
-  .hero-stats { display:flex; gap:2.5rem; margin-top:2.5rem; }
-  .stat-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--accent); }
-  .stat-label { font-size:0.8rem; color:var(--muted); margin-top:0.2rem; }
-  .search-wrap { max-width:960px; margin:0 auto 2rem; padding:0 2rem; }
-  .search-box { display:flex; gap:0.75rem; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.75rem 1rem; }
-  .search-box input { flex:1; background:none; border:none; color:var(--text); font-size:1rem; font-family:'Inter',sans-serif; outline:none; }
-  .search-box input::placeholder { color:var(--muted); }
-  .search-box button { background:var(--accent); color:white; border:none; padding:0.6rem 1.5rem; border-radius:5px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; transition:background 0.2s; }
-  .search-box button:hover { background:var(--accent2); }
-  .jobs-wrap { max-width:960px; margin:0 auto; padding:0 2rem 4rem; }
-  .jobs-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; }
-  .jobs-header h2 { font-family:'Syne',sans-serif; font-size:1.3rem; font-weight:700; }
-  .jobs-count { font-size:0.9rem; color:var(--muted); }
-  .updated { font-size:0.78rem; color:var(--muted); margin-top:0.3rem; }
-  .jobs-grid { display:grid; gap:1rem; }
-  .job-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.5rem; cursor:pointer; transition:border-color 0.2s,transform 0.15s; position:relative; overflow:hidden; }
-  .job-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent); transform:scaleY(0); transition:transform 0.2s; transform-origin:bottom; }
-  .job-card:hover { border-color:#444; transform:translateY(-2px); }
-  .job-card:hover::before { transform:scaleY(1); }
-  .job-top { display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; margin-bottom:0.8rem; }
-  .job-logo { width:42px; height:42px; border-radius:8px; background:#222; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:0.9rem; color:var(--accent); flex-shrink:0; }
-  .job-badge { background:rgba(232,93,47,0.15); color:var(--accent); font-size:0.7rem; font-weight:600; padding:0.25rem 0.6rem; border-radius:4px; letter-spacing:0.05em; text-transform:uppercase; }
-  .job-title { font-family:'Syne',sans-serif; font-size:1.05rem; font-weight:700; margin-bottom:0.3rem; line-height:1.3; }
-  .job-company { color:var(--muted); font-size:0.88rem; }
-  .job-desc-preview { color:#aaa; font-size:0.85rem; line-height:1.5; margin-top:0.8rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .job-meta { display:flex; gap:1.2rem; margin-top:1rem; flex-wrap:wrap; }
-  .job-meta span { font-size:0.8rem; color:var(--muted); }
-  .job-apply { display:inline-block; margin-top:1rem; color:var(--accent); font-size:0.85rem; font-weight:600; }
-  .popup-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.88); z-index:200; align-items:center; justify-content:center; padding:1rem; backdrop-filter:blur(4px); }
-  .popup-overlay.open { display:flex; }
-  .popup { background:#1a1a1a; border:1px solid #333; border-radius:18px; width:100%; max-width:940px; height:90vh; display:grid; grid-template-columns:1fr 380px; grid-template-rows:1fr; overflow:hidden; position:relative; animation:popIn 0.25s cubic-bezier(0.34,1.4,0.64,1); box-shadow:0 30px 70px rgba(0,0,0,0.7),0 0 0 1px rgba(255,255,255,0.04); }
-  @keyframes popIn { from{opacity:0;transform:scale(0.95) translateY(12px)} to{opacity:1;transform:none} }
-  @media(max-width:700px) { .popup { grid-template-columns:1fr; grid-template-rows:auto auto; height:auto; max-height:95vh; overflow-y:auto; overflow-x:hidden; } .popup-detail, .popup-apply { overflow-y:visible; min-height:unset; } .popup-overlay { padding:0.5rem; align-items:flex-start; } }
-  .popup-close { position:absolute; top:1rem; right:1rem; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); color:var(--muted); cursor:pointer; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; z-index:10; font-size:0.9rem; transition:background 0.2s,color 0.2s,transform 0.15s; }
-  .popup-close:hover { color:var(--text); background:rgba(255,255,255,0.12); transform:scale(1.1); }
-  .popup-detail { padding:2.5rem; overflow-y:auto; min-height:0; scrollbar-width:thin; scrollbar-color:#e85d2f #1a1a1a; border-right:1px solid var(--border); }
-  .popup-detail::-webkit-scrollbar { width:6px; }
-  .popup-detail::-webkit-scrollbar-track { background:#1a1a1a; }
-  .popup-detail::-webkit-scrollbar-thumb { background:#e85d2f; border-radius:3px; }
-  .popup-company-row { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
-  .popup-logo { width:58px; height:58px; border-radius:14px; background:linear-gradient(135deg,#e85d2f,#ff8c5a); border:none; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; color:white; flex-shrink:0; box-shadow:0 6px 16px rgba(232,93,47,0.35); }
-  .popup-company-name { color:#bbb; font-size:0.92rem; font-weight:500; }
-  .popup-job-title { font-family:'Syne',sans-serif; font-size:1.45rem; font-weight:800; line-height:1.2; margin-bottom:1.1rem; }
-  .popup-meta-row { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.5rem; }
-  .popup-meta-item { display:flex; align-items:center; gap:0.4rem; font-size:0.82rem; color:#ccc; background:rgba(255,255,255,0.06); padding:0.35rem 0.9rem; border-radius:20px; border:1px solid rgba(255,255,255,0.08); }
-  .popup-apply { padding:2rem; overflow-y:auto; min-height:0; background:#151515; }
-  .apply-title { font-family:'Syne',sans-serif; font-size:1.15rem; font-weight:800; margin-bottom:1.5rem; }
-  .form-group { margin-bottom:1.1rem; }
-  .form-group label { display:block; font-size:0.8rem; font-weight:600; color:#aaa; margin-bottom:0.45rem; letter-spacing:0.04em; text-transform:uppercase; }
-  .form-group input, .form-group textarea { width:100%; background:#1e1e1e; border:1px solid #333; border-radius:8px; padding:0.85rem 1rem; color:var(--text); font-family:'Inter',sans-serif; font-size:0.95rem; transition:border-color 0.2s,background 0.2s; }
-  .form-group input:focus, .form-group textarea:focus { outline:none; border-color:var(--accent); background:#222; }
-  .form-group textarea { resize:vertical; min-height:90px; }
-  .file-upload { width:100%; background:#1e1e1e; border:1px dashed #333; border-radius:8px; padding:1rem; text-align:center; cursor:pointer; color:var(--muted); font-size:0.85rem; position:relative; transition:border-color 0.2s,background 0.2s; }
-  .file-upload:hover { border-color:var(--accent); background:#222; }
-  .file-upload input[type="file"] { position:absolute; inset:0; opacity:0; cursor:pointer; }
-  .file-name { font-size:0.8rem; color:var(--accent); margin-top:0.3rem; }
-  .submit-btn { width:100%; background:var(--accent); color:white; border:none; border-radius:9px; padding:1.05rem; font-size:1.05rem; font-weight:700; font-family:'Syne',sans-serif; cursor:pointer; transition:background 0.2s,transform 0.15s; margin-top:0.75rem; letter-spacing:0.02em; }
-  .submit-btn:hover { background:var(--accent2); transform:translateY(-1px); }
-  .submit-btn:active { transform:translateY(0); }
-  .submit-btn:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
-  .error-msg { display:none; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); border-radius:6px; padding:0.7rem 1rem; margin-top:0.75rem; color:#fca5a5; font-size:0.85rem; line-height:1.5; }
-  .success-msg { display:none; text-align:center; padding:3rem 1rem; }
-  .success-msg .check { font-size:3rem; margin-bottom:1rem; }
-  .success-msg h3 { font-family:'Syne',sans-serif; font-size:1.2rem; margin-bottom:0.6rem; }
-  .success-msg p { color:var(--muted); font-size:0.9rem; }
-  .loading { text-align:center; padding:4rem; color:var(--muted); }
-  .no-jobs { text-align:center; padding:4rem; color:var(--muted); }
-</style>
+<meta name="description" content="Stellen in Software-Entwicklung, Cloud, DevOps, Cybersecurity und Data. Kostenlos suchen und direkt anfragen.">
+<link rel="canonical" href="https://lebenplus-jobs.ch/it/">
+<meta name="theme-color" content="#0c0b09">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IT Jobs Schweiz – lebenplus-jobs.ch">
+<meta property="og:description" content="Stellen in Software-Entwicklung, Cloud, DevOps, Cybersecurity und Data. Kostenlos suchen und direkt anfragen.">
+<meta property="og:url" content="https://lebenplus-jobs.ch/it/">
+<meta property="og:image" content="https://lebenplus-jobs.ch/assets/bilder/vierwaldstaettersee.webp">
+<link rel="icon" href="/assets/brand/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=2">
 </head>
-<body>
+<body data-feed="/data/it-jobs.json" data-mode="apply" data-cat="IT">
 
-<nav>
-  <a href="/" class="logo">lebenplus<span>-jobs</span></a>
-  <div class="nav-links">
-    <a href="/pflege">Pflege</a>
-    <a href="/sap">SAP</a>
-    <a href="/it" class="active">IT</a>
-    <a href="/lehrer">Lehrer</a>
-    <a href="/aerzte">Ärzte</a>
-    <a href="/finanzen">Finance</a>
-    <a href="/bau">Bau</a>
-    <a href="/gastronomie">Gastro</a>
-    <a href="/logistik">Logistik</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" aria-label="lebenplus-jobs.ch Startseite">
+      <img class="mark" src="/assets/brand/mark.svg" alt="" width="32" height="32">
+      <img class="word" src="/assets/brand/wordmark.png" alt="Lebenplus" width="117" height="15">
+      <span class="tag">Jobs</span>
+    </a>
+    <a class="btn btn-ghost" href="https://app.lebenplus-community.ch" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg><span>Zur App</span></a>
+  </div>
+  <nav class="cats" aria-label="Berufsfelder">
+    <a href="/pflege/">Pflege</a>
+    <a href="/aerzte/">Ärzte</a>
+    <a href="/sap/">SAP</a>
+    <a href="/it/" aria-current="page">IT</a>
+    <a href="/lehrer/">Lehrer</a>
+    <a href="/finanzen/">Finance</a>
+    <a href="/bau/">Bau</a>
+    <a href="/gastronomie/">Gastro</a>
+    <a href="/logistik/">Logistik</a>
     <a href="/">Alle Jobs</a>
-  </div>
-</nav>
+  </nav>
+</header>
 
-<div class="hero">
-  <div class="hero-tag">IT &amp; Informatik</div>
-  <h1>IT Jobs<br>in der <em>Schweiz.</em></h1>
-  <p>Aktuelle IT-Stellen: Software-Entwicklung, Cybersecurity, Cloud, DevOps, Data Science und mehr – täglich aktualisiert.</p>
-  <div class="hero-stats">
-    <div class="stat"><div class="stat-num" id="totalJobs">–</div><div class="stat-label">Stellen verfügbar</div></div>
-  </div>
-</div>
-
-<div class="search-wrap">
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="Stichwort suchen, z.B. Zürich, Python, DevOps …" oninput="filterJobs()">
-    <button onclick="filterJobs()">Suchen</button>
-  </div>
-</div>
-
-<div class="jobs-wrap">
-  <div class="jobs-header">
-    <div>
-      <h2>Aktuelle Stellen</h2>
-      <div class="updated" id="updatedAt"></div>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Informatik</span>
+    <h1>IT-Jobs in der <em>Schweiz.</em></h1>
+    <p class="lead">Stellen in Software-Entwicklung, Cloud, DevOps, Cybersecurity und Data.</p>
+    <div class="stats">
+      <div class="stat"><b id="total">–</b><span>offene Stellen</span></div>
+      <div class="stat"><b id="updated">–</b><span>zuletzt aktualisiert</span></div>
+      <div class="stat"><b>0 CHF</b><span>für dich kostenlos</span></div>
     </div>
-    <div class="jobs-count" id="jobsCount"></div>
   </div>
-  <div class="jobs-grid" id="jobsGrid"><div class="loading">Jobs werden geladen …</div></div>
-</div>
+</section>
 
-<!-- POPUP -->
-<div class="popup-overlay" id="popupOverlay" onclick="closePopupOnBg(event)">
-  <div class="popup">
-    <button class="popup-close" onclick="closePopup()">✕</button>
-    <div class="popup-detail">
-      <div class="popup-company-row">
-        <div class="popup-logo" id="ppLogo"></div>
-        <div class="popup-company-name" id="ppCompany"></div>
-      </div>
-      <div class="popup-job-title" id="ppTitle"></div>
-      <div class="popup-meta-row" id="ppMeta"></div>
-      <div style="padding:1.2rem;background:#1f1f1f;border-left:3px solid #e85d2f;border-radius:6px;margin:1.5rem 0">
-        <p style="margin:0 0 0.5rem;color:#e85d2f;font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em">Interessiert?</p>
-        <p style="margin:0;color:#ccc;font-size:0.92rem;line-height:1.6">Senden Sie uns eine kurze Anfrage – wir melden uns umgehend mit allen Details zu dieser Stelle.</p>
-      </div>
+<section class="search">
+  <div class="wrap">
+    <form class="search-box" id="searchForm" role="search">
+      <label class="field"><span class="sr-only">Stichwort</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Stichwort, z. B. Python, DevOps, Cloud"></label>
+      <label class="field"><span class="sr-only">Ort</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><input id="ort" type="search" enterkeyhint="search" autocomplete="off" placeholder="Ort oder Kanton"></label>
+      <button class="btn btn-gold" type="submit">Stellen finden</button>
+    </form>
+    <div class="chips" id="chips" aria-label="Beliebte Orte"></div>
+  </div>
+</section>
+
+<section class="results">
+  <div class="wrap">
+    <div class="results-head">
+      <div><h2>Aktuelle Stellen</h2><div class="meta" id="count" aria-live="polite">wird geladen …</div></div>
+      <label><span class="sr-only">Sortieren</span>
+        <select class="sort" id="sort"><option value="neu">Neueste zuerst</option><option value="az">Titel A–Z</option></select>
+      </label>
     </div>
-    <div class="popup-apply">
-      <div class="apply-title">Jetzt bewerben</div>
-      <form id="applyForm" name="bewerbung-it" onsubmit="submitForm(event)">
-        <input type="hidden" id="hiddenStelle" name="stelle">
-        <input type="hidden" id="hiddenUnternehmen" name="unternehmen">
-        <div class="form-group">
-          <label>Vollständiger Name *</label>
-          <input type="text" id="fieldName" name="name" required placeholder="Max Mustermann">
+    <div class="list" id="list"></div>
+    <div class="more"><button type="button" class="btn btn-ghost" id="more" hidden>Weitere Stellen laden</button></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="promo">
+      <div>
+        <h2>Bewerbung für die Schweiz vorbereiten</h2>
+        <p>In der Lebenplus-App findest du Bewerbungstraining, Lohnrechner und Hilfe für deine Unterlagen – Schritt für Schritt, auf Deutsch.</p>
+      </div>
+      <ul>
+        <li><a href="https://app.lebenplus-community.ch/tools/bewerbungstraining">Bewerbungstraining<small>20 Module von Lebenslauf bis Interview</small><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a href="https://app.lebenplus-community.ch/tools/gehaltsrechner">Gehaltsrechner<small>Was verdient man in deinem Beruf?</small><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+        <li><a href="https://app.lebenplus-community.ch/tools/bewerbungsenden">Unterlagen prüfen lassen<small>Feedback vom Lebenplus-Team</small><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Lebenplus · Stellen über Careerjet, wöchentlich aktualisiert</span>
+    <span><a href="https://app.lebenplus-community.ch">Lebenplus-App</a> · <a href="https://lebenplus-community.ch">lebenplus-community.ch</a> · <a href="mailto:lebenschweizconsulting@gmail.com">Kontakt</a></span>
+  </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="dTitle">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <div class="logo" id="dLogo" aria-hidden="true"></div>
+      <div><h2 id="dTitle"></h2><div class="co" id="dCo"></div></div>
+      <button type="button" class="close" data-close aria-label="Schliessen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="sheet-body" id="dBody">
+      <div class="pills" id="dPills"></div>
+      <p class="note"><b>Interessiert?</b> Schick uns eine kurze Anfrage. Das Lebenplus-Team meldet sich mit allen Details zur Stelle und hilft dir bei der Bewerbung.</p>
+      <form class="form" id="applyForm">
+        <div class="row">
+          <div><label for="fName">Name *</label><input type="text" id="fName" name="name" required autocomplete="name" placeholder="Vorname Nachname"></div>
+          <div><label for="fEmail">E-Mail *</label><input type="email" id="fEmail" name="email" required autocomplete="email" inputmode="email" placeholder="name@beispiel.ch"></div>
         </div>
-        <div class="form-group">
-          <label>E-Mail-Adresse *</label>
-          <input type="email" id="fieldEmail" name="from_email" required placeholder="max@beispiel.ch">
+        <div><label for="fPhone">Telefon <i>(optional)</i></label><input type="tel" id="fPhone" name="phone" autocomplete="tel" placeholder="+41 79 123 45 67"></div>
+        <div><label for="fMsg">Kurze Vorstellung <i>(optional)</i></label><textarea id="fMsg" name="message" placeholder="Was bringst du mit? Ab wann bist du verfügbar?"></textarea></div>
+        <div><label>Lebenslauf <i>(optional)</i></label>
+          <label class="file"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg><span>Lebenslauf auswählen (PDF oder Word, max. 5 MB)</span><input type="file" name="lebenslauf" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
         </div>
-        <div class="form-group">
-          <label>Telefonnummer</label>
-          <input type="tel" id="fieldPhone" name="phone" placeholder="+41 79 123 45 67">
-        </div>
-        <div class="form-group">
-          <label>Kurze Vorstellung</label>
-          <textarea id="fieldMessage" name="message" placeholder="Warum sind Sie für diese Stelle geeignet?"></textarea>
-        </div>
-        <div class="form-group">
-          <label>Lebenslauf (PDF oder Word, max. 2 MB)</label>
-          <div class="file-upload">
-            <div>📎 Datei auswählen</div>
-            <div class="file-name" id="fileName"></div>
-            <input type="file" id="fieldFile" name="lebenslauf" accept=".pdf,.doc,.docx" onchange="showFileName(this)">
-          </div>
-        </div>
-        <div class="error-msg" id="errorMsg"></div>
-        <button type="submit" class="submit-btn" id="submitBtn">Bewerbung absenden →</button>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="consent"><input type="checkbox" name="consent" required> <span>Ich bin einverstanden, dass Lebenplus meine Angaben für diese Anfrage verwendet und mich kontaktiert.</span></label>
+        <div class="msg err" id="formErr" role="alert" hidden></div>
+        <button type="submit" class="btn btn-gold" id="submitBtn">Anfrage senden</button>
+        <p class="small">Kostenlos und unverbindlich. Deine Daten werden verschlüsselt übertragen.</p>
       </form>
-      <div class="success-msg" id="successMsg">
-        <div class="check">✅</div>
-        <h3>Bewerbung gesendet!</h3>
-        <p>Wir leiten Ihre Bewerbung weiter.<br>Sie hören bald von uns.</p>
+      <div class="done" id="done" hidden>
+        <div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>Anfrage gesendet</h3>
+        <p>Danke! Das Lebenplus-Team hat deine Anfrage erhalten und meldet sich bald per E-Mail bei dir.</p>
+        <button type="button" class="btn btn-ghost" data-close>Weitere Stellen ansehen</button>
       </div>
     </div>
   </div>
-</div>
+</dialog>
 
-<script>
-let allJobs = [];
-let currentFiltered = [];
-let currentJob = null;
-
-async function loadJobs() {
-  try {
-    const r = await fetch('/data/it-jobs.json?t=' + Date.now());
-    const data = await r.json();
-    allJobs = data.jobs || [];
-    document.getElementById('totalJobs').textContent = data.total || allJobs.length;
-    document.getElementById('updatedAt').textContent = 'Zuletzt aktualisiert: ' + (data.updated || '');
-    renderJobs(allJobs);
-  } catch(e) {
-    document.getElementById('jobsGrid').innerHTML = '<div class="no-jobs">Fehler beim Laden.</div>';
-  }
-}
-
-function stripHtml(h) { return (h||'').replace(/<[^>]*>/g,'').trim(); }
-function formatDate(d) {
-  if (!d) return '';
-  try { return new Date(d).toLocaleDateString('de-CH',{day:'2-digit',month:'2-digit',year:'numeric'}); }
-  catch(e) { return d; }
-}
-
-function renderJobs(jobs) {
-  currentFiltered = jobs;
-  document.getElementById('jobsCount').textContent = jobs.length + ' Stellen gefunden';
-  if (!jobs.length) { document.getElementById('jobsGrid').innerHTML = '<div class="no-jobs">Keine Stellen gefunden.</div>'; return; }
-  document.getElementById('jobsGrid').innerHTML = jobs.map((job,i) => `
-    <div class="job-card" onclick="openPopup(${i})">
-      <div class="job-top">
-        <div class="job-logo">${(job.company||'?')[0].toUpperCase()}</div>
-        <span class="job-badge">IT</span>
-      </div>
-      <div class="job-title">${job.title}</div>
-      <div class="job-company">${job.company||'Unbekannt'}</div>
-      ${job.description ? `<div class="job-desc-preview">${stripHtml(job.description)}</div>` : ''}
-      <div class="job-meta">
-        <span>📍 ${job.locations||'Schweiz'}</span>
-        <span>📅 ${formatDate(job.date)}</span>
-        ${job.salary?`<span>💰 ${job.salary}`:''}
-      </div>
-      <span class="job-apply">Details &amp; Bewerben →</span>
-    </div>
-  `).join('');
-}
-
-function filterJobs() {
-  const q = document.getElementById('searchInput').value.toLowerCase();
-  renderJobs(!q ? allJobs : allJobs.filter(j =>
-    (j.title||'').toLowerCase().includes(q) ||
-    (j.company||'').toLowerCase().includes(q) ||
-    (j.locations||'').toLowerCase().includes(q)
-  ));
-}
-
-function openPopup(i) {
-  const job = currentFiltered[i];
-  if (!job) return;
-  currentJob = job;
-  document.getElementById('ppLogo').textContent = (job.company||'?')[0].toUpperCase();
-  document.getElementById('ppCompany').textContent = job.company||'';
-  document.getElementById('ppTitle').textContent = job.title||'';
-  let meta = '';
-  if (job.locations) meta += `<span class="popup-meta-item">📍 ${job.locations}</span>`;
-  if (job.date)      meta += `<span class="popup-meta-item">📅 ${formatDate(job.date)}</span>`;
-  if (job.salary)    meta += `<span class="popup-meta-item">💰 ${job.salary}</span>`;
-  document.getElementById('ppMeta').innerHTML = meta;
-  document.getElementById('successMsg').style.display = 'none';
-  document.getElementById('errorMsg').style.display = 'none';
-  document.getElementById('applyForm').reset();
-  document.getElementById('hiddenStelle').value = job.title || '';
-  document.getElementById('hiddenUnternehmen').value = job.company || '';
-  document.getElementById('fileName').textContent = '';
-  document.getElementById('popupOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  document.querySelector('.popup-detail').scrollTop = 0;
-  document.querySelector('.popup-apply').scrollTop = 0;
-}
-
-function closePopup() {
-  document.getElementById('popupOverlay').classList.remove('open');
-  document.body.style.overflow = '';
-}
-function closePopupOnBg(e) { if(e.target===document.getElementById('popupOverlay')) closePopup(); }
-function showFileName(input) { document.getElementById('fileName').textContent = input.files[0]?.name||''; }
-
-async function submitForm(e) {
-  e.preventDefault();
-  const form = e.target;
-
-  const fileInput = form.querySelector('input[name="lebenslauf"]');
-  if (fileInput?.files?.[0] && fileInput.files[0].size > 2000000) {
-    alert('Bitte eine Datei bis max. 2 MB hochladen.');
-    return;
-  }
-
-  try {
-    await emailjs.sendForm('service_9f6wp97', 'template_u5grmqf', form, '6Ra4TSz45CcgUI88j');
-  } catch(err) {
-    console.error('EmailJS Fehler:', err);
-    alert('Fehler beim Senden: ' + (err?.text || err));
-    return;
-  }
-
-  document.getElementById('applyForm').style.display = 'none';
-  document.getElementById('successMsg').style.display = 'block';
-  setTimeout(closePopup, 3000);
-}
-
-document.addEventListener('keydown', e => { if(e.key==='Escape') closePopup(); });
-loadJobs();
-</script>
+<script src="/assets/jobs.js?v=2" defer></script>
 </body>
 </html>

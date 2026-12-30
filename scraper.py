@@ -147,9 +147,12 @@ def fetch_jobs_for_keyword(keyword, location, seen_urls):
 
             for job in jobs:
                 url = job.get('url', '')
-                if url in seen_urls:
+                # Dieselbe Stelle kommt oft mit verschiedenen Tracking-Links: nach Inhalt entdoppeln.
+                key = '|'.join((job.get(k) or '').strip().lower() for k in ('title', 'company', 'locations'))
+                if url in seen_urls or key in seen_urls:
                     continue
                 seen_urls.add(url)
+                seen_urls.add(key)
 
                 entry = {
                     'id':        job.get('id', ''),
@@ -160,7 +163,6 @@ def fetch_jobs_for_keyword(keyword, location, seen_urls):
                     'salary':    job.get('salary', ''),
                     'url':       url,
                 }
-                set_standard_description(entry)
                 collected.append(entry)
 
             print(f"  [{keyword}] Seite {page}: {len(jobs)} Jobs (gesammelt: {len(collected)})")
@@ -220,7 +222,7 @@ def main():
             'jobs':    jobs,
         }
         with open(kat['output'], 'w', encoding='utf-8') as f:
-            json.dump(output, f, ensure_ascii=False, indent=2)
+            json.dump(output, f, ensure_ascii=False, separators=(',', ':'))  # kompakt: lädt auf dem Handy schneller
         print(f"Gespeichert: {kat['output']}")
 
         if kat['name'] != 'alle':
@@ -239,7 +241,7 @@ def main():
         'jobs':    all_combined,
     }
     with open(combined_path, 'w', encoding='utf-8') as f:
-        json.dump(combined, f, ensure_ascii=False, indent=2)
+        json.dump(combined, f, ensure_ascii=False, separators=(',', ':'))
     print(f"\nKombinierte Datei gespeichert: {combined_path} ({len(all_combined)} Jobs)")
 
 

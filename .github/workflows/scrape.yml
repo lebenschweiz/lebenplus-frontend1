@@ -1,4 +1,4 @@
-name: Jobs täglich aktualisieren
+name: Jobs wöchentlich aktualisieren
 
 on:
   schedule:
@@ -28,6 +28,7 @@ jobs:
         run: |
           echo "Render aufwecken..."
           curl -s https://lebenplus-backend.onrender.com/api/myip || true
+          echo
           sleep 90
           echo "Render bereit"
 
@@ -39,4 +40,3 @@ jobs:
         with:
           commit_message: "Jobs aktualisiert"
           file_pattern: data/*.json
-          push_options: '--force'

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lebenplus-jobs.ch/sitemap.xml
