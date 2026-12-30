@@ -63,6 +63,21 @@
     if (langs.length) out.push(langs.join(", "));
     return out;
   }
+  // Careerjet-Auszüge beginnen oft mit dem (mehrfach wiederholten) Titel: den weglassen.
+  function tidy(text, title) {
+    var t = String(text || "").replace(/\s*\.\.\.\s*/g, " … ").trim();
+    var words = {};
+    String(title || "").toLowerCase().split(/[\s/,()]+/).forEach(function (w) { if (w) words[w] = 1; });
+    var parts = t.split(/\s+/), i = 0;
+    while (i < parts.length) {
+      var w = parts[i].toLowerCase().replace(/^[("]+|[)",:]+$/g, "");
+      if (!w || words[w] || /^(\(?[mwfdx]\/[mwfdx](\/[mwfdx])?\)?|\d{1,3}%?|[-–:%()|…/&+]+|\(a\)|:in|\*in|in)$/.test(parts[i].toLowerCase()) || /^\d{1,3}%$/.test(w)) i++;
+      else break;
+    }
+    var out = parts.slice(i).join(" ").replace(/^[\s…:,–-]+/, "");
+    if (/^[a-zäöü]/.test(out)) out = "… " + out;
+    return out && !/[.!?…]$/.test(out) ? out + " …" : out;
+  }
   function salary(j) {
     var per = { Y: "pro Jahr", M: "pro Monat", W: "pro Woche", D: "pro Tag", H: "pro Stunde" }[j.stype] || "";
     var cur = j.scur || "CHF";
@@ -89,6 +104,7 @@
           return true;
         }).map(function (j) {
           j._t = time(j.date);
+          j.text = tidy(j.text, j.title);
           j._s = norm([j.title, j.company, j.locations, j.text].join(" "));
           j._tags = tags(j);
           j._sal = salary(j);
